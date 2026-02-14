@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activities</title>
+    <link rel="stylesheet" href="css/activities.css" />
+  </head>
+  <body>
+    <div id="activityquestion"><b>What do you want to hangout?</b></div>
+    <div class="activities-selection">
+      <div class="activity-item">
+        <img src="activities/national-martyrs-memorial.jpg" alt="national-martyrs-memorial" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="Savar"
+          />Savar</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/ahsan-manzil-pink-palace-front-768-o.jpg" alt="arcade" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="Dhaka"
+          />Dhaka</label
+        >
+      </div>
+    </div>
+    <button class="button" onclick="location.href='message.html'">
+      Check out the message I have for you!
+    </button>
+    <script>
+      // Capture selected activities and store them in localStorage
+      document.querySelector('.button').addEventListener('click', () => {
+        const selectedActivities = [];
+        document.querySelectorAll('input[name="activities"]:checked').forEach((checkbox) => {
+          selectedActivities.push(checkbox.value);
+        });
+        localStorage.setItem('selectedActivities', JSON.stringify(selectedActivities));
+      });
+    </script>
+  </body>
+</html>
